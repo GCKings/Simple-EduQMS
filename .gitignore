@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+dist-electron-build
+dist-server
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local databases & backups (contain user data and tokens)
+database.sqlite
+database.sqlite-shm
+database.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+backups/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+

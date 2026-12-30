@@ -1,0 +1,98 @@
+{
+  "name": "simple-edu-qms",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sistema de gestión de calidad educativa",
+  "author": "GCKings",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node server.js",
+    "server": "node server.js",
+    "dev:all": "concurrently \"npm run server\" \"npm run dev\"",
+    "electron:dev": "concurrently \"npm run server\" \"cross-env NODE_ENV=development vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build:server": "esbuild server.js --bundle --platform=node --format=cjs --outfile=dist-server/server.cjs --external:better-sqlite3 --external:bcryptjs --external:vite --external:lightningcss --external:fsevents",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "rebuild:node": "npm rebuild better-sqlite3",
+    "electron:build": "vite build && npm run build:server && npm run rebuild && electron-builder && npm run rebuild:node",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.576.0",
+    "ngrok": "^5.0.0-beta.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.13.1",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.3",
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^34.0.0",
+    "electron-builder": "^26.8.1",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "postcss": "^8.5.8",
+    "vite": "^7.3.1",
+    "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "com.qms.educativo",
+    "productName": "Simple_Edu-QMS",
+    "executableName": "simple-edu-qms",
+    "asar": false,
+    "win": {
+      "icon": "public/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Simple Edu-QMS"
+    },
+    "portable": {
+      "artifactName": "Simple_Edu-QMS-portable.${ext}",
+      "requestExecutionLevel": "user"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-server/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**/*",
+      "dist-server/**/*"
+    ],
+    "directories": {
+      "output": "dist-electron-build"
+    },
+    "mac": {
+      "icon": "public/icon.icns"
+    },
+    "linux": {
+      "icon": "public/icon.png"
+    }
+  }
+}

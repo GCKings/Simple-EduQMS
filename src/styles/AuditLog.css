@@ -1,0 +1,126 @@
+.log-container {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.log-header {
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.log-header h3 {
+    font-size: 1.1rem;
+    flex: 1;
+}
+
+.log-count {
+    font-size: 0.8rem;
+    background: var(--color-panel-light);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.log-table-wrapper {
+    overflow-x: auto;
+}
+
+.log-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.log-table th {
+    padding: 1.2rem 2rem;
+    background: rgba(0, 0, 0, 0.02);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.log-table td {
+    padding: 1.2rem 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+    font-size: 0.9rem;
+}
+
+.timestamp {
+    color: var(--color-text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.user-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.user-name {
+    font-weight: 700;
+}
+
+.role-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.role-badge.admin {
+    color: var(--color-primary);
+}
+
+.role-badge.user {
+    color: var(--color-success);
+}
+
+.module-tag {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.action-tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.action-tag.creación {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-success);
+}
+
+.action-tag.edición {
+    background: var(--color-panel-light);
+    color: var(--color-primary);
+}
+
+.action-tag.eliminación {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger);
+}
+
+.details-cell {
+    color: var(--color-text-dim);
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.empty-logs {
+    text-align: center;
+    padding: 4rem !important;
+    color: var(--color-text-dim);
+}
+
+.mb-small {
+    margin-bottom: 1rem;
+}
